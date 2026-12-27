@@ -18,6 +18,7 @@ import { Message } from '@/components/Message';
 import { Motion } from '@/components/Motion';
 import { SiteNav } from '@/components/SiteNav';
 import { StatCuts } from '@/components/StatCuts';
+import { STATIC } from '@/lib/demo';
 import { PHOTOS } from '@/lib/content/photos';
 import { classesTitle, heroLine, tourLines } from '@/lib/dossier/copy';
 import { getDossier } from '@/lib/dossier/service';
@@ -105,9 +106,11 @@ export default async function PlayerPage(props: Props) {
             <a className="btn" href="#road">
               Открыть досье
             </a>
-            <Link className="btn" href={`/compare?a=${d.nickname}`}>
-              Сравнить
-            </Link>
+            {!STATIC && (
+              <Link className="btn" href={`/compare?a=${d.nickname}`}>
+                Сравнить
+              </Link>
+            )}
           </div>
         </div>
         <div className="key">
@@ -121,8 +124,8 @@ export default async function PlayerPage(props: Props) {
         {d.source === 'snapshot' && (
           <div className="w">
             <p className="note">
-              Это сохранённые данные от {longDate(d.takenAt)}. {problem && PROBLEM_TEXT[problem].title}
-              {problem && '.'}
+              Это сохранённые данные от {longDate(d.takenAt)}.{' '}
+              {problem && !STATIC && `${PROBLEM_TEXT[problem].title}.`}
             </p>
           </div>
         )}

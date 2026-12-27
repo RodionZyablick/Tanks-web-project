@@ -10,6 +10,7 @@
     "mock": "node scripts/mock-wargaming.mjs",
     "daily": "node --env-file-if-exists=.env.local scripts/daily.mjs",
     "demo-history": "node --env-file-if-exists=.env.local scripts/demo-history.ts",
+    "pages": "node scripts/pages.mjs",
     "model": "node scripts/build-model.mjs",
     "typecheck": "next typegen && tsc --noEmit",
     "test": "vitest run"

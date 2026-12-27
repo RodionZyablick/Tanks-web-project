@@ -6,6 +6,7 @@ import { Footer } from '@/components/Footer';
 import { HeroStage, StageButtons } from '@/components/HeroStage';
 import { PlayerSearch } from '@/components/PlayerSearch';
 import { SiteNav } from '@/components/SiteNav';
+import { STATIC } from '@/lib/demo';
 import { PHOTOS } from '@/lib/content/photos';
 import { heroLine } from '@/lib/dossier/copy';
 import { DEMO } from '@/lib/dossier/snapshots';
@@ -19,7 +20,7 @@ export default function HomePage() {
         links={[
           { href: '#demo', label: 'Пример' },
           { href: '#armor', label: 'Броня' },
-          { href: '/compare', label: 'Сравнить' },
+          ...(STATIC ? [] : [{ href: '/compare', label: 'Сравнить' }]),
         ]}
       />
       <HeroStage
@@ -28,13 +29,19 @@ export default function HomePage() {
       >
         <div className="w say">
           <h1 className="site">Досье любого танкиста</h1>
-          <p>Введите ник игрока World of Tanks с европейского сервера.</p>
+          <p>
+            {STATIC
+              ? 'Это демоверсия с одним сохранённым досье. Поиск игроков работает в полной версии сайта.'
+              : 'Введите ник игрока World of Tanks с европейского сервера.'}
+          </p>
           <PlayerSearch />
           <div className="act">
             <StageButtons />
-            <Link className="btn" href="/compare">
-              Сравнить двух игроков
-            </Link>
+            {!STATIC && (
+              <Link className="btn" href="/compare">
+                Сравнить двух игроков
+              </Link>
+            )}
           </div>
         </div>
       </HeroStage>

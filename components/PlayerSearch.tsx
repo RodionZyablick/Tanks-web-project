@@ -2,6 +2,8 @@
 
 import { useRouter } from 'next/navigation';
 import { useEffect, useId, useState, useTransition, type FormEvent, type KeyboardEvent } from 'react';
+import Link from 'next/link';
+import { STATIC } from '@/lib/demo';
 import { cleanNickname, isNickname } from '@/lib/nickname';
 
 const WAIT_MS = 300;
@@ -13,7 +15,7 @@ type Reply = { players: string[]; message?: string };
  * Поиск по нику с подсказками. Без JavaScript форма сама открывает /search или /compare.
  * versus: пустая строка выбирает первого игрока для сравнения, ник выбирает ему соперника.
  */
-export function PlayerSearch({
+function SearchBox({
   initial = '',
   autoFocus = false,
   versus,
@@ -154,3 +156,15 @@ export function PlayerSearch({
     </div>
   );
 }
+
+function SavedOnly() {
+  return (
+    <div className="act" style={{ pointerEvents: 'auto' }}>
+      <Link className="btn go" href="/player/karpo1980">
+        Открыть досье karpo1980
+      </Link>
+    </div>
+  );
+}
+
+export const PlayerSearch: typeof SearchBox = STATIC ? SavedOnly : SearchBox;

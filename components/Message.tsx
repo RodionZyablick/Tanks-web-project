@@ -1,3 +1,4 @@
+import { STATIC } from '@/lib/demo';
 import type { ReactNode } from 'react';
 import { PlayerSearch } from './PlayerSearch';
 import { SiteNav } from './SiteNav';
@@ -22,7 +23,7 @@ export function Message({
       <SiteNav
         links={[
           { href: '/player/karpo1980', label: 'Пример досье' },
-          { href: '/compare', label: 'Сравнить игроков' },
+          ...(STATIC ? [] : [{ href: '/compare', label: 'Сравнить игроков' }]),
         ]}
       />
       <main className="page w">
